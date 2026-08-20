@@ -1,0 +1,23 @@
+---
+description: reverse-skill 技能路由包。当任务涉及逆向工程、APK/二进制/前端 JS、CTF、授权安全测试、恶意软件分析、固件或渗透工具链时启用。
+alwaysApply: false
+---
+
+# reverse-skill
+
+本仓库已安装 Cybersecurity Skills Router（[zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill)）。
+
+- **SKILL_ROOT**：`.cursor/skills/reverse-skill/`
+- **Cursor 入口 skill**：`.cursor/skills/reverse-skill-router/SKILL.md`
+- **版本**：1.0.1
+
+命中安全 / 逆向任务时，按此顺序工作，不要猜命令：
+
+1. 读 `SKILL_ROOT/RULES.md` 与 `SKILL_ROOT/skills/SKILL.md`
+2. Linux 路由：`bash SKILL_ROOT/skills/scripts/master-route.sh --hint "<任务>"`
+3. 若 `SKILL_ROOT/skills/tool-index.md` 不存在，先运行 `bash SKILL_ROOT/skills/scripts/refresh-tool-index.sh`
+4. 对目标动手前用 `case-init.sh` 落地 `work/<case>/scope.md`；`auth.status=granted` 之前禁止 ACT
+5. 打开 PRIMARY 模块的 `SKILL.md` 执行其 ACTION REQUIRED
+6. 工具路径只使用 tool-index，缺工具再走 `bootstrap-reverse.sh` 清单能力
+
+详细模块索引：`SKILL_ROOT/skills/INDEX.md`。平台说明：`SKILL_ROOT/docs/platforms/linux.md`。
